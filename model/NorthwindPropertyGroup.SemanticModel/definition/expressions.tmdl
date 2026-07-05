@@ -1,4 +1,4 @@
 /// Shared parameter: absolute path to the repo's /data folder.
 /// After opening the project in Power BI Desktop, set this via
 /// Transform data -> Manage parameters -> DataFolder, or Edit the value here.
-expression DataFolder = "C:\path\to\datamind-powerbi-analytics\data" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+expression DataFolder = "C:\path\to\datamind-powerbi-analytics\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
