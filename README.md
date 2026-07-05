@@ -23,10 +23,10 @@ rendered `.pbix`.
 - **Model-as-code** — the whole semantic model expressed in **TMDL** text, so it
   diffs and reviews like source code instead of a binary `.pbix`.
 
-> **What ships here:** the semantic model (PBIP/TMDL), the DAX library, and the
-> finishing guide. The `.pbip` opens the **semantic model**; the report page is a
-> placeholder you build in Power BI Desktop per `GUIDE.md`. Screenshots are added
-> by the author after that last mile.
+> **What ships here:** the semantic model (TMDL), the DAX library, the synthetic
+> data, and a finishing guide. The report visuals are built in Power BI Desktop from
+> the data + measures per [`GUIDE.md`](GUIDE.md) (Save-As produces a Desktop-native
+> `.pbip`); screenshots are added after that last mile.
 
 ---
 
@@ -114,7 +114,7 @@ raw definitions: [`dax/measures.dax`](dax/measures.dax)
 datamind-powerbi-analytics/
 ├── data/            # 5 synthetic CSVs (star-schema tables)
 ├── dax/             # measures.dax (raw) + measures.md (documented catalog)
-├── model/           # PBIP / TMDL semantic model (open the .pbip in Desktop)
+├── model/           # semantic model as TMDL code (open in Tabular Editor / read as source)
 ├── screenshots/     # visuals exported from Desktop (added by finishing the model)
 ├── GUIDE.md         # step-by-step: open, model, build 4 visuals, screenshot
 └── README.md
@@ -133,7 +133,7 @@ engineering skill and review cleanly in Git:
 
 It does **not** ship a binary `.pbix` or rendered dashboards, because those are
 authored interactively in **Power BI Desktop** (a Windows GUI app). The last
-mile — open the project, refresh from the CSVs, build the visuals, and export
+mile — load the CSVs, add the measures, build the visuals, and export
 screenshots — is documented step-by-step in [`GUIDE.md`](GUIDE.md).
 
 ### Visuals

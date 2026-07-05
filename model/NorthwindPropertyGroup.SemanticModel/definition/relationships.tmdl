@@ -1,6 +1,3 @@
-// Star-schema relationships. All are many-to-one, single cross-filter
-// (dimension filters fact). Direction: many side -> one side.
-
 relationship rel_fact_rent_property
 	fromColumn: fact_rent.property_id
 	toColumn: dim_property.property_id

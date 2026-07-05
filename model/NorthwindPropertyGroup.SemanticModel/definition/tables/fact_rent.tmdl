@@ -1,7 +1,5 @@
 table fact_rent
 
-	// ---- Measures (see /dax/measures.md for full documentation) ----
-
 	measure 'Total Rent Billed' = SUM ( fact_rent[rent_billed] )
 		formatString: \$#,0;(\$#,0);\$#,0
 
@@ -64,8 +62,6 @@ table fact_rent
 			    SUMX ( fact_rent, RELATED ( dim_property[units] ) )
 			)
 		formatString: \$#,0;(\$#,0);\$#,0
-
-	// ---- Columns ----
 
 	column date_id
 		dataType: dateTime
