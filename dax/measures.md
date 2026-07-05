@@ -1,12 +1,19 @@
 # DAX Measure Catalog — Northwind Property Group
 
-Every measure below is written against the synthetic star schema in `../data/`.
-Column names match the CSV headers **verbatim**. `dim_date[date_id]` is assumed
-to be **marked as the model's Date table** (Table tools → Mark as date table).
+**15 measures** across base aggregations, safe ratios, profitability, occupancy,
+time intelligence, and unit economics.
 
-> Grain note: `dim_date` is at **monthly** grain (one row per month, dated to the
-> 1st). Time-intelligence measures therefore use month-based windows
-> (`-12, MONTH`) which is the correct interval for this model.
+Every measure below is written against the synthetic star schema in `../data/`.
+Column names match the CSV headers **verbatim**. `dim_date[date_id]` is
+**marked as the model's Date table** (Table tools → Mark as date table).
+
+> Grain note: `dim_date` is a **contiguous daily calendar** (one row per day,
+> 2024-01-01 → 2025-12-31, gap-free) marked as a date table on `date_id` — which
+> is exactly what "Mark as date table" requires. The facts land at monthly grain
+> (each row dated to the 1st of the month), but the daily spine is what lets the
+> time-intelligence measures evaluate correctly: `DATESINPERIOD(..., -12, MONTH)`,
+> `SAMEPERIODLASTYEAR`, `TOTALYTD`, and YoY all resolve idiomatically against a
+> daily marked date table.
 
 ---
 
@@ -121,15 +128,23 @@ Revenue YTD = TOTALYTD ( [Total Rent Billed], dim_date[date_id] )
 ## Unit Economics
 
 ### Revenue per Unit
-**Intent:** Billed revenue normalized by capacity — lets you compare properties of different sizes.
+**Intent:** Billed revenue normalized by capacity — lets you compare properties of different sizes. Normalizes by **unit-months** (`SUMX`+`RELATED` over `fact_rent`), matching the numerator's period-cumulative grain. Dividing by the point-in-time `[Total Units]` instead would inflate the figure by roughly the number of months in context.
 ```dax
-Revenue per Unit = DIVIDE ( [Total Rent Billed], [Total Units] )
+Revenue per Unit =
+DIVIDE (
+    [Total Rent Billed],
+    SUMX ( fact_rent, RELATED ( dim_property[units] ) )
+)
 ```
 
 ### NOI per Unit
-**Intent:** Profitability normalized per unit — the truest cross-property comparison.
+**Intent:** Profitability normalized per unit — the truest cross-property comparison. Same unit-months denominator as `Revenue per Unit` so the ratio stays correct across any multi-month selection.
 ```dax
-NOI per Unit = DIVIDE ( [NOI], [Total Units] )
+NOI per Unit =
+DIVIDE (
+    [NOI],
+    SUMX ( fact_rent, RELATED ( dim_property[units] ) )
+)
 ```
 
 ---

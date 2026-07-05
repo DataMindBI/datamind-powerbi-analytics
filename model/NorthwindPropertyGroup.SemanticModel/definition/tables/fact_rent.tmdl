@@ -51,10 +51,18 @@ table fact_rent
 	measure 'Revenue YTD' = TOTALYTD ( [Total Rent Billed], dim_date[date_id] )
 		formatString: \$#,0;(\$#,0);\$#,0
 
-	measure 'Revenue per Unit' = DIVIDE ( [Total Rent Billed], [Total Units] )
+	measure 'Revenue per Unit' =
+			DIVIDE (
+			    [Total Rent Billed],
+			    SUMX ( fact_rent, RELATED ( dim_property[units] ) )
+			)
 		formatString: \$#,0;(\$#,0);\$#,0
 
-	measure 'NOI per Unit' = DIVIDE ( [NOI], [Total Units] )
+	measure 'NOI per Unit' =
+			DIVIDE (
+			    [NOI],
+			    SUMX ( fact_rent, RELATED ( dim_property[units] ) )
+			)
 		formatString: \$#,0;(\$#,0);\$#,0
 
 	/// ---- Columns ----

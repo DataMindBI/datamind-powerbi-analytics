@@ -1,6 +1,9 @@
-/// Monthly date dimension (one row per month, dated to the 1st).
+/// Contiguous daily date dimension (one row per day, 2024-01-01..2025-12-31).
 /// In Power BI Desktop: select this table -> Table tools -> Mark as date table,
 /// using the [date_id] column, so the time-intelligence measures resolve.
+/// The calendar is a gap-free daily sequence, which is exactly what "Mark as
+/// date table" requires. Facts join on the 1st-of-month rows (monthly grain);
+/// the daily spine still gives correct YoY / YTD / rolling-12 / SAMEPERIODLASTYEAR.
 table dim_date
 
 	column date_id
@@ -15,15 +18,25 @@ table dim_date
 		summarizeBy: none
 		sourceColumn: year
 
+	column quarter
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quarter
+
 	column month
 		dataType: int64
 		summarizeBy: none
 		sourceColumn: month
 
-	column quarter
+	column month_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_name
+
+	column day
 		dataType: int64
 		summarizeBy: none
-		sourceColumn: quarter
+		sourceColumn: day
 
 	partition dim_date = m
 		mode: import
@@ -34,8 +47,10 @@ table dim_date
 			    Typed = Table.TransformColumnTypes(Promoted, {
 			        {"date_id", type date},
 			        {"year", Int64.Type},
+			        {"quarter", Int64.Type},
 			        {"month", Int64.Type},
-			        {"quarter", Int64.Type}
+			        {"month_name", type text},
+			        {"day", Int64.Type}
 			    })
 			in
 			    Typed

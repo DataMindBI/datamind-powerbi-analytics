@@ -1,6 +1,7 @@
 // ============================================================================
 // Northwind Property Group - DAX Measure Library
 // Property analytics semantic model (all-synthetic data)
+// 15 measures.
 // ----------------------------------------------------------------------------
 // Star schema:
 //   dim_property[property_id]  1--*  fact_rent[property_id]
@@ -8,7 +9,9 @@
 //   dim_property[property_id]  1--*  dim_tenant[property_id]
 //   dim_date[date_id]          1--*  fact_rent[date_id]
 //   dim_date[date_id]          1--*  fact_expenses[date_id]
-// dim_date[date_id] is marked as the model's Date table.
+// dim_date is a contiguous daily calendar (2024-01-01..2025-12-31) marked as the
+// model's Date table on [date_id]. Facts join at monthly grain (1st of month);
+// the daily spine is what makes the time-intelligence measures resolve.
 // Column names below match the CSV headers verbatim.
 // ============================================================================
 
@@ -48,7 +51,7 @@ DIVIDE (
     SUMX ( fact_rent, RELATED ( dim_property[units] ) )
 )
 
-// ---- Time intelligence (dim_date is monthly grain) -----------------------
+// ---- Time intelligence (evaluated against the daily marked date table) ----
 Revenue Rolling 12M =
 CALCULATE (
     [Total Rent Billed],
@@ -71,8 +74,18 @@ Revenue YTD =
 TOTALYTD ( [Total Rent Billed], dim_date[date_id] )
 
 // ---- Unit economics ------------------------------------------------------
+// Normalize by unit-months (per-fact-row capacity), NOT the point-in-time
+// [Total Units]. Dividing a period-cumulative numerator by a flat unit count
+// inflates the result across any multi-month context; SUMX+RELATED matches the
+// numerator's grain so the ratio stays correct at every level.
 Revenue per Unit =
-DIVIDE ( [Total Rent Billed], [Total Units] )
+DIVIDE (
+    [Total Rent Billed],
+    SUMX ( fact_rent, RELATED ( dim_property[units] ) )
+)
 
 NOI per Unit =
-DIVIDE ( [NOI], [Total Units] )
+DIVIDE (
+    [NOI],
+    SUMX ( fact_rent, RELATED ( dim_property[units] ) )
+)

@@ -44,7 +44,8 @@ visuals and screenshots, follow these steps. Estimated time: ~30 minutes.
   - `fact_expenses[date_id]` → `dim_date[date_id]`
   - `dim_tenant[property_id]` → `dim_property[property_id]`
 - Select **`dim_date`** → **Table tools → Mark as date table** → choose
-  `date_id`. (Required for the time-intelligence measures.)
+  `date_id`. `dim_date` is a contiguous daily calendar (731 rows, no gaps), so
+  this validation passes cleanly. (Required for the time-intelligence measures.)
 - Confirm the measures appear on `fact_rent` (or move them to a `_Measures`
   table if you prefer).
 
@@ -52,8 +53,11 @@ visuals and screenshots, follow these steps. Estimated time: ~30 minutes.
 On the report canvas:
 
 1. **Revenue trend (line chart)**
-   - Axis: `dim_date[date_id]` · Values: `Total Rent Billed` (add
-     `Revenue Rolling 12M` as a second line).
+   - Axis: `dim_date[date_id]` (the facts are monthly, so use the auto date
+     hierarchy at the **Month** level — or add `dim_date[year]` +
+     `dim_date[month]` — so the line plots one point per month rather than 731
+     mostly-empty days) · Values: `Total Rent Billed` (add `Revenue Rolling 12M`
+     as a second line).
 2. **Occupancy gauge**
    - Value: `Occupancy %`. Set max to 1 (100%).
 3. **NOI by property (clustered bar)**

@@ -1,8 +1,11 @@
 # Northwind Property Group — Power BI Property Analytics
 
-**Semantic modeling + DAX for property portfolio analytics**, built as
-model-as-code. A star-schema data model, a documented DAX measure library, and a
-Power BI Project (PBIP/TMDL) skeleton — all driven by 100% synthetic data.
+A Power BI **semantic model as code** (PBIP/TMDL) + a documented DAX measure
+library + a finishing guide. A star-schema data model, 15 documented DAX
+measures, and a Power BI Project expressed entirely as TMDL text — all driven by
+100% synthetic data. The report visuals are built in Power BI Desktop by
+following [`GUIDE.md`](GUIDE.md); this repo ships the model and logic, not a
+rendered `.pbix`.
 
 > Portfolio showcase by **DataMind Consulting**. Everything here is fictional:
 > "Northwind Property Group" is an invented company and every row of data is
@@ -14,10 +17,16 @@ Power BI Project (PBIP/TMDL) skeleton — all driven by 100% synthetic data.
 
 - **Dimensional modeling** — a clean Kimball-style star schema (2 facts, 3
   dimensions) with a dedicated date dimension.
-- **DAX fluency** — 17 measures across base aggregations, safe ratios,
-  profitability, occupancy, and time intelligence (rolling-12, YoY, YTD).
+- **DAX fluency** — 15 measures across base aggregations, safe ratios,
+  profitability, occupancy, time intelligence (rolling-12, YoY, YTD), and
+  unit economics.
 - **Model-as-code** — the whole semantic model expressed in **TMDL** text, so it
   diffs and reviews like source code instead of a binary `.pbix`.
+
+> **What ships here:** the semantic model (PBIP/TMDL), the DAX library, and the
+> finishing guide. The `.pbip` opens the **semantic model**; the report page is a
+> placeholder you build in Power BI Desktop per `GUIDE.md`. Screenshots are added
+> by the author after that last mile.
 
 ---
 
@@ -32,10 +41,12 @@ erDiagram
     dim_property ||--o{ dim_tenant    : property_id
 
     dim_date {
-        date date_id PK
-        int  year
-        int  month
-        int  quarter
+        date   date_id PK
+        int    year
+        int    quarter
+        int    month
+        string month_name
+        int    day
     }
     dim_property {
         int    property_id PK
@@ -66,7 +77,9 @@ erDiagram
 ```
 
 All relationships are **many-to-one, single cross-filter** (dimension filters
-fact). `dim_date[date_id]` is marked as the model's date table.
+fact). `dim_date` is a contiguous daily calendar (731 rows, 2024-01-01 →
+2025-12-31) marked as the model's date table on `date_id`; the facts join at
+monthly grain (each row dated to the 1st of the month).
 
 ---
 
