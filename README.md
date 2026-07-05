@@ -1,0 +1,151 @@
+# Northwind Property Group — Power BI Property Analytics
+
+**Semantic modeling + DAX for property portfolio analytics**, built as
+model-as-code. A star-schema data model, a documented DAX measure library, and a
+Power BI Project (PBIP/TMDL) skeleton — all driven by 100% synthetic data.
+
+> Portfolio showcase by **DataMind Consulting**. Everything here is fictional:
+> "Northwind Property Group" is an invented company and every row of data is
+> randomly generated (see [How this repo works](#how-this-repo-works)).
+
+---
+
+## What this demonstrates
+
+- **Dimensional modeling** — a clean Kimball-style star schema (2 facts, 3
+  dimensions) with a dedicated date dimension.
+- **DAX fluency** — 17 measures across base aggregations, safe ratios,
+  profitability, occupancy, and time intelligence (rolling-12, YoY, YTD).
+- **Model-as-code** — the whole semantic model expressed in **TMDL** text, so it
+  diffs and reviews like source code instead of a binary `.pbix`.
+
+---
+
+## Star schema
+
+```mermaid
+erDiagram
+    dim_date     ||--o{ fact_rent     : date_id
+    dim_date     ||--o{ fact_expenses : date_id
+    dim_property ||--o{ fact_rent     : property_id
+    dim_property ||--o{ fact_expenses : property_id
+    dim_property ||--o{ dim_tenant    : property_id
+
+    dim_date {
+        date date_id PK
+        int  year
+        int  month
+        int  quarter
+    }
+    dim_property {
+        int    property_id PK
+        string property_name
+        int    units
+        string city
+        string state
+        date   acquired
+    }
+    dim_tenant {
+        int    tenant_id PK
+        string tenant_name
+        int    property_id FK
+    }
+    fact_rent {
+        date   date_id FK
+        int    property_id FK
+        double rent_billed
+        double rent_collected
+        int    occupied_units
+    }
+    fact_expenses {
+        date   date_id FK
+        int    property_id FK
+        string category
+        double amount
+    }
+```
+
+All relationships are **many-to-one, single cross-filter** (dimension filters
+fact). `dim_date[date_id]` is marked as the model's date table.
+
+---
+
+## Measure catalog
+
+| Measure | Intent |
+|---|---|
+| **Total Rent Billed** | Gross rent invoiced — the base revenue measure |
+| **Total Rent Collected** | Cash actually received |
+| **Collection Rate %** | Collected ÷ billed — landlord health KPI |
+| **Operating Expenses** | Total operating spend from the expense fact |
+| **NOI** | Net Operating Income = collected rent − operating expenses |
+| **NOI Margin %** | NOI as a share of collected revenue |
+| **Total Units** | Rentable unit capacity (point-in-time) |
+| **Occupied Units** | Units generating rent in the period |
+| **Occupancy %** | Occupied ÷ per-month capacity (range-correct via `SUMX`+`RELATED`) |
+| **Revenue Rolling 12M** | Trailing-twelve-months billed revenue |
+| **Revenue PY** | Same period last year (helper for YoY) |
+| **Revenue YoY %** | Year-over-year revenue growth |
+| **Revenue YTD** | Year-to-date billed revenue |
+| **Revenue per Unit** | Billed revenue normalized by capacity |
+| **NOI per Unit** | Profitability normalized per unit |
+
+Full DAX + notes: [`dax/measures.md`](dax/measures.md) ·
+raw definitions: [`dax/measures.dax`](dax/measures.dax)
+
+---
+
+## Repo structure
+
+```
+datamind-powerbi-analytics/
+├── data/            # 5 synthetic CSVs (star-schema tables)
+├── dax/             # measures.dax (raw) + measures.md (documented catalog)
+├── model/           # PBIP / TMDL semantic model (open the .pbip in Desktop)
+├── screenshots/     # visuals exported from Desktop (added by finishing the model)
+├── GUIDE.md         # step-by-step: open, model, build 4 visuals, screenshot
+└── README.md
+```
+
+---
+
+## How this repo works
+
+This repo ships the **model and logic as code** — the parts that demonstrate
+engineering skill and review cleanly in Git:
+
+- ✅ **Synthetic data** (`data/*.csv`) — reproducible from a fixed-seed generator.
+- ✅ **DAX measure library** (`dax/`) — correct, idiomatic, documented.
+- ✅ **Semantic model as TMDL** (`model/`) — tables, types, relationships, measures.
+
+It does **not** ship a binary `.pbix` or rendered dashboards, because those are
+authored interactively in **Power BI Desktop** (a Windows GUI app). The last
+mile — open the project, refresh from the CSVs, build the visuals, and export
+screenshots — is documented step-by-step in [`GUIDE.md`](GUIDE.md).
+
+### Visuals
+
+Produced in Power BI Desktop from this model; screenshots land in
+[`screenshots/`](screenshots/):
+
+| Visual | Measure(s) |
+|---|---|
+| Revenue trend (line) | Total Rent Billed / Revenue Rolling 12M over `dim_date` |
+| Occupancy gauge | Occupancy % |
+| NOI by property (bar) | NOI by `dim_property[property_name]` |
+| YoY card | Revenue YoY % |
+
+*Screenshots pending — see `GUIDE.md` step 6.*
+
+---
+
+## Data & privacy
+
+100% synthetic. Company, properties, tenants, cities, and every number are
+randomly generated by [`../scrub/northwind_seed.py`](../scrub/northwind_seed.py)
+with a fixed seed. No real people, entities, clients, or financials appear
+anywhere in this repository.
+
+## License
+
+[MIT](LICENSE) © 2026 DataMind Consulting.

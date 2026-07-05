@@ -1,0 +1,37 @@
+table fact_expenses
+
+	column date_id
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date_id
+
+	column property_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: property_id
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column amount
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: amount
+
+	partition fact_expenses = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\fact_expenses.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {
+			        {"date_id", type date},
+			        {"property_id", Int64.Type},
+			        {"category", type text},
+			        {"amount", type number}
+			    })
+			in
+			    Typed

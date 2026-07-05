@@ -1,0 +1,51 @@
+table dim_property
+
+	column property_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: property_id
+		isKey
+
+	column property_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: property_name
+
+	column units
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: units
+
+	column city
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city
+
+	column state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+		dataCategory: StateOrProvince
+
+	column acquired
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: acquired
+
+	partition dim_property = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\dim_property.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {
+			        {"property_id", Int64.Type},
+			        {"property_name", type text},
+			        {"units", Int64.Type},
+			        {"city", type text},
+			        {"state", type text},
+			        {"acquired", type date}
+			    })
+			in
+			    Typed

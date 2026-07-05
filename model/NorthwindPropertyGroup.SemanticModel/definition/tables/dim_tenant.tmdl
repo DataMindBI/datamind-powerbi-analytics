@@ -1,0 +1,31 @@
+table dim_tenant
+
+	column tenant_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: tenant_id
+		isKey
+
+	column tenant_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: tenant_name
+
+	column property_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: property_id
+
+	partition dim_tenant = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\dim_tenant.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {
+			        {"tenant_id", Int64.Type},
+			        {"tenant_name", type text},
+			        {"property_id", Int64.Type}
+			    })
+			in
+			    Typed

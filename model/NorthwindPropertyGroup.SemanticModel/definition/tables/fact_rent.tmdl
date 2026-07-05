@@ -1,0 +1,102 @@
+table fact_rent
+
+	/// ---- Measures (see /dax/measures.md for full documentation) ----
+
+	measure 'Total Rent Billed' = SUM ( fact_rent[rent_billed] )
+		formatString: \$#,0;(\$#,0);\$#,0
+
+	measure 'Total Rent Collected' = SUM ( fact_rent[rent_collected] )
+		formatString: \$#,0;(\$#,0);\$#,0
+
+	measure 'Collection Rate %' = DIVIDE ( [Total Rent Collected], [Total Rent Billed] )
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Operating Expenses' = SUM ( fact_expenses[amount] )
+		formatString: \$#,0;(\$#,0);\$#,0
+
+	measure NOI = [Total Rent Collected] - [Operating Expenses]
+		formatString: \$#,0;(\$#,0);\$#,0
+
+	measure 'NOI Margin %' = DIVIDE ( [NOI], [Total Rent Collected] )
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Total Units' = SUM ( dim_property[units] )
+		formatString: #,0
+
+	measure 'Occupied Units' = SUM ( fact_rent[occupied_units] )
+		formatString: #,0
+
+	measure 'Occupancy %' =
+			DIVIDE (
+			    [Occupied Units],
+			    SUMX ( fact_rent, RELATED ( dim_property[units] ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Revenue Rolling 12M' =
+			CALCULATE (
+			    [Total Rent Billed],
+			    DATESINPERIOD ( dim_date[date_id], MAX ( dim_date[date_id] ), -12, MONTH )
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+
+	measure 'Revenue PY' =
+			CALCULATE ( [Total Rent Billed], SAMEPERIODLASTYEAR ( dim_date[date_id] ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+
+	measure 'Revenue YoY %' =
+			DIVIDE ( [Total Rent Billed] - [Revenue PY], [Revenue PY] )
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Revenue YTD' = TOTALYTD ( [Total Rent Billed], dim_date[date_id] )
+		formatString: \$#,0;(\$#,0);\$#,0
+
+	measure 'Revenue per Unit' = DIVIDE ( [Total Rent Billed], [Total Units] )
+		formatString: \$#,0;(\$#,0);\$#,0
+
+	measure 'NOI per Unit' = DIVIDE ( [NOI], [Total Units] )
+		formatString: \$#,0;(\$#,0);\$#,0
+
+	/// ---- Columns ----
+
+	column date_id
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date_id
+
+	column property_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: property_id
+
+	column rent_billed
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: rent_billed
+
+	column rent_collected
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: rent_collected
+
+	column occupied_units
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: occupied_units
+
+	partition fact_rent = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\fact_rent.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {
+			        {"date_id", type date},
+			        {"property_id", Int64.Type},
+			        {"rent_billed", type number},
+			        {"rent_collected", type number},
+			        {"occupied_units", Int64.Type}
+			    })
+			in
+			    Typed
