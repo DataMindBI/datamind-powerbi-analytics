@@ -1,0 +1,254 @@
+{
+  "result": "passed",
+  "scope": "Standalone local-file HTML demos only; not Power BI Desktop or Service evidence.",
+  "browser": "Microsoft Edge 158.0.4370.45 headless, isolated offline context",
+  "browser_checks": [
+    {
+      "name": "Enterprise interaction weighted rate",
+      "passed": true,
+      "actual": "14.6%"
+    },
+    {
+      "name": "Enterprise reporting weighted rate",
+      "passed": true,
+      "actual": "59.1%"
+    },
+    {
+      "name": "Enterprise coverage",
+      "passed": true,
+      "actual": "91.5%"
+    },
+    {
+      "name": "Closed denominator visible",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "name": "Cohort rows",
+      "passed": true,
+      "actual": 6
+    },
+    {
+      "name": "Cohort action buttons",
+      "passed": true,
+      "actual": 6
+    },
+    {
+      "name": "Open December interaction blank",
+      "passed": true,
+      "actual": "\u2014"
+    },
+    {
+      "name": "Open December reporting blank",
+      "passed": true,
+      "actual": "\u2014"
+    },
+    {
+      "name": "December provisional coverage",
+      "passed": true,
+      "actual": "92.5%"
+    },
+    {
+      "name": "December unreleased cohort actions absent",
+      "passed": true,
+      "actual": 0
+    },
+    {
+      "name": "December withheld cohorts",
+      "passed": true,
+      "actual": 6
+    },
+    {
+      "name": "Open label explicit",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "name": "November reporting",
+      "passed": true,
+      "actual": "75.0%"
+    },
+    {
+      "name": "Cohort dialog opened",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "name": "Cohort dialog owner",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "name": "Cohort dialog Escape closes",
+      "passed": true,
+      "actual": false
+    },
+    {
+      "name": "Sort descending overdue places Mesa Support first",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "name": "Reset restores all periods",
+      "passed": true,
+      "actual": "all"
+    },
+    {
+      "name": "Ledger expanded",
+      "passed": true,
+      "actual": "true"
+    },
+    {
+      "name": "Ledger twelve months",
+      "passed": true,
+      "actual": 12
+    },
+    {
+      "name": "Keyboard month selection",
+      "passed": true,
+      "actual": "202501"
+    },
+    {
+      "name": "Enterprise fictional badge stays visible on mobile",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "name": "Enterprise mobile page has no horizontal overflow",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "name": "Personal completion",
+      "passed": true,
+      "actual": "10 of 12 complete"
+    },
+    {
+      "name": "Personal percentage",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "name": "Personal overdue",
+      "passed": true,
+      "actual": "1"
+    },
+    {
+      "name": "Personal open",
+      "passed": true,
+      "actual": "2"
+    },
+    {
+      "name": "Required legend matches required bars",
+      "passed": true,
+      "actual": "rgb(207, 219, 204)"
+    },
+    {
+      "name": "Only twelve history rows",
+      "passed": true,
+      "actual": 12
+    },
+    {
+      "name": "Personal details open",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "name": "Personal next due date",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "name": "History complete count",
+      "passed": true,
+      "actual": 10
+    },
+    {
+      "name": "History open count",
+      "passed": true,
+      "actual": 2
+    },
+    {
+      "name": "History overdue count",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "History filters preserve KPI denominator",
+      "passed": true,
+      "actual": "10 of 12 complete"
+    },
+    {
+      "name": "Empty search has no rows",
+      "passed": true,
+      "actual": 0
+    },
+    {
+      "name": "Empty search message visible",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "name": "November personal scoped completion",
+      "passed": true,
+      "actual": "0 of 1 complete"
+    },
+    {
+      "name": "November overdue",
+      "passed": true,
+      "actual": "1"
+    },
+    {
+      "name": "Completed month personal scoped completion",
+      "passed": true,
+      "actual": "1 of 1 complete"
+    },
+    {
+      "name": "Completed month no next-action button",
+      "passed": true,
+      "actual": false
+    },
+    {
+      "name": "Personal fictional badge stays visible on mobile",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "name": "Personal mobile page has no horizontal overflow",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "name": "Print styles hide toolbar",
+      "passed": true,
+      "actual": false
+    },
+    {
+      "name": "No HTTP or WebSocket requests attempted",
+      "passed": true,
+      "actual": 0
+    },
+    {
+      "name": "No browser script/console errors",
+      "passed": true,
+      "actual": 0
+    }
+  ],
+  "network_requests_attempted": 0,
+  "browser_errors": 0,
+  "source_payload_checks_passed": 27,
+  "snapshot_date": "2025-12-15",
+  "personal_people": 1,
+  "personal_records": 12,
+  "enterprise_company_periods": 12,
+  "enterprise_cohort_periods": 72,
+  "withheld_cohort_periods": 6,
+  "rendered_asset_sha256": {
+    "enterprise-trends.html": "2aec9cc3e54f7394912b55324bb22a3220dc89c4b1324ecc91bf24aff1f825f5",
+    "index.html": "0e5920fcb65b887fcee8a587f1b895366061f01f1d63f90a8f9647b8d0b3100f",
+    "personal-progress.html": "123ac7b5d8bf951578f5981e5f3a3f7edd6f82e7739b593647e3301e50088ee8",
+    "screenshots/enterprise-desktop.png": "350026d3c86a4d04dec0cccd46972d2d60f8b1731892beaec26cde6b93008238",
+    "screenshots/personal-desktop.png": "c32e84df76afbb2233e7d93b7e192f89828f2ce76faa435e24815e86aad6902f"
+  },
+  "review": "Exact HTML and two actual report-only screenshots reviewed for disclosure. No client data, host paths, workspaces, credentials, external assets, or second-learner rows included."
+}
