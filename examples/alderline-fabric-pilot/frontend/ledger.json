@@ -1,0 +1,178 @@
+[
+  {
+    "record": "AL-2607-01",
+    "month": "Jul",
+    "monthOrder": 7,
+    "channel": "Direct",
+    "territory": "Coastal",
+    "sales": 16200,
+    "rate": 6,
+    "commission": 972.0,
+    "status": "Calculated"
+  },
+  {
+    "record": "AL-2607-02",
+    "month": "Jul",
+    "monthOrder": 7,
+    "channel": "Distribution",
+    "territory": "Inland",
+    "sales": 24400,
+    "rate": 4,
+    "commission": 976.0,
+    "status": "Calculated"
+  },
+  {
+    "record": "AL-2607-03",
+    "month": "Jul",
+    "monthOrder": 7,
+    "channel": "Distribution",
+    "territory": "Coastal",
+    "sales": 10200,
+    "rate": 4,
+    "commission": 408.0,
+    "status": "Calculated"
+  },
+  {
+    "record": "AL-2608-01",
+    "month": "Aug",
+    "monthOrder": 8,
+    "channel": "Direct",
+    "territory": "Inland",
+    "sales": 18750,
+    "rate": 6,
+    "commission": 1125.0,
+    "status": "Calculated"
+  },
+  {
+    "record": "AL-2608-02",
+    "month": "Aug",
+    "monthOrder": 8,
+    "channel": "Distribution",
+    "territory": "Coastal",
+    "sales": 28350,
+    "rate": 4,
+    "commission": 1134.0,
+    "status": "Calculated"
+  },
+  {
+    "record": "AL-2608-03",
+    "month": "Aug",
+    "monthOrder": 8,
+    "channel": "Distribution",
+    "territory": "Unmapped",
+    "sales": 3150,
+    "rate": null,
+    "commission": null,
+    "status": "Hold · territory"
+  },
+  {
+    "record": "AL-2609-01",
+    "month": "Sep",
+    "monthOrder": 9,
+    "channel": "Direct",
+    "territory": "Coastal",
+    "sales": 19600,
+    "rate": 6,
+    "commission": 1176.0,
+    "status": "Calculated"
+  },
+  {
+    "record": "AL-2609-02",
+    "month": "Sep",
+    "monthOrder": 9,
+    "channel": "Distribution",
+    "territory": "Inland",
+    "sales": 29750,
+    "rate": 4,
+    "commission": 1190.0,
+    "status": "Calculated"
+  },
+  {
+    "record": "AL-2609-03",
+    "month": "Sep",
+    "monthOrder": 9,
+    "channel": "Distribution",
+    "territory": "Coastal",
+    "sales": -1200,
+    "rate": 4,
+    "commission": -48.0,
+    "status": "Credit"
+  },
+  {
+    "record": "AL-2610-01",
+    "month": "Oct",
+    "monthOrder": 10,
+    "channel": "Direct",
+    "territory": "Inland",
+    "sales": 22400,
+    "rate": 6,
+    "commission": 1344.0,
+    "status": "Calculated"
+  },
+  {
+    "record": "AL-2610-02",
+    "month": "Oct",
+    "monthOrder": 10,
+    "channel": "Distribution",
+    "territory": "Coastal",
+    "sales": 31550,
+    "rate": 4,
+    "commission": 1262.0,
+    "status": "Calculated"
+  },
+  {
+    "record": "AL-2610-03",
+    "month": "Oct",
+    "monthOrder": 10,
+    "channel": "Distribution",
+    "territory": "Inland",
+    "sales": 15800,
+    "rate": 4,
+    "commission": 632.0,
+    "status": "Calculated"
+  },
+  {
+    "record": "AL-2611-01",
+    "month": "Nov",
+    "monthOrder": 11,
+    "channel": "Direct",
+    "territory": "Coastal",
+    "sales": 26900,
+    "rate": 6,
+    "commission": 1614.0,
+    "status": "Calculated"
+  },
+  {
+    "record": "AL-2611-02",
+    "month": "Nov",
+    "monthOrder": 11,
+    "channel": "Distribution",
+    "territory": "Inland",
+    "sales": 33600,
+    "rate": 4,
+    "commission": 1344.0,
+    "status": "Calculated"
+  },
+  {
+    "record": "AL-2611-03",
+    "month": "Nov",
+    "monthOrder": 11,
+    "channel": "Distribution",
+    "territory": "Coastal",
+    "sales": 21150,
+    "rate": 4,
+    "commission": 846.0,
+    "status": "Calculated"
+  },
+  {
+    "record": "AL-2611-04",
+    "month": "Nov",
+    "monthOrder": 11,
+    "channel": "Distribution",
+    "territory": "Unmapped",
+    "sales": 4250,
+    "rate": null,
+    "commission": null,
+    "status": "Hold · territory"
+  }
+]
