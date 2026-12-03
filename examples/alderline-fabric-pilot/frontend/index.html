@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alderline Supply | Commission Review</title>
+<style>
+:root{font:16px system-ui,sans-serif;color:#ebf4fa;background:#101c29;color-scheme:dark}*{box-sizing:border-box}body{margin:0}main{max-width:1050px;margin:auto;padding:clamp(1rem,4vw,3rem)}h1{font-size:clamp(2rem,5vw,3.5rem);margin:.4rem 0}.eyebrow{letter-spacing:.16em;color:#78e1cc;font-size:.8rem;font-weight:700}p{color:#c1d2df;max-width:70ch}form,.cards{display:flex;flex-wrap:wrap;gap:1rem;margin:1.5rem 0}label{display:grid;gap:.4rem}select,button{font:inherit;padding:.65rem;background:#203447;color:inherit;border:1px solid #608196;border-radius:.5rem}button{align-self:end;cursor:pointer}:focus-visible{outline:3px solid #78e1cc;outline-offset:3px}.card,section{border:1px solid #3a5366;background:#172738;border-radius:.8rem;padding:1rem;margin-block:.8rem}.card{flex:1 1 170px}.card dt{color:#c1d2df}.card dd{margin:.4rem 0 0;font:bold 1.8rem system-ui;font-variant-numeric:tabular-nums}.hold{color:#ffce8a}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:.7rem;border-bottom:1px solid #3a5366}.number{text-align:right;font-variant-numeric:tabular-nums}.trend{display:grid;grid-template-columns:4rem 1fr 7rem;gap:.6rem;align-items:center}.track{background:#22384a;border-radius:1rem;overflow:hidden;height:.8rem}.bar{height:100%;background:#78e1cc}.empty{color:#c1d2df}
+</style>
+</head>
+<body><main>
+<header><span class="eyebrow">DATAMIND CONSULTING / SYNTHETIC PORTFOLIO DEMO</span><h1>Alderline Commission Review</h1><p>Trace commission from sales totals back to invoice lines. Unmapped sales stay visible, but earn no calculated commission until a territory is assigned.</p></header>
+<form aria-label="Filter commission ledger"><label>Channel<select id="channel"><option value="">All channels</option></select></label><label>Territory<select id="territory"><option value="">All territories</option></select></label><button type="reset">Clear filters</button></form>
+<dl class="cards" aria-live="polite"><div class="card"><dt>Net sales</dt><dd id="sales"></dd></div><div class="card"><dt>Calculated commission</dt><dd id="commission"></dd></div><div class="card"><dt>Sales on hold</dt><dd id="held" class="hold"></dd></div><div class="card"><dt>Invoice lines</dt><dd id="count"></dd></div></dl>
+<section><h2>Monthly net sales</h2><div id="trend"></div></section>
+<section><h2>Invoice-level review</h2><div class="scroll" tabindex="0" role="region" aria-label="Scrollable invoice ledger"><table><thead><tr><th scope="col">Invoice</th><th scope="col">Month</th><th scope="col">Channel</th><th scope="col">Territory</th><th scope="col" class="number">Net sales</th><th scope="col" class="number">Rate</th><th scope="col" class="number">Commission</th><th scope="col">Status</th></tr></thead><tbody id="lines"></tbody></table></div></section>
+<footer><p>Fictional company and data. Read-only sample. Calculated commission is not a payout approval.</p></footer>
+</main><script id="ledger-data" type="application/json">__LEDGER_DATA__</script>
+<script>
+const rows=JSON.parse(document.getElementById('ledger-data').textContent);
+const get=id=>document.getElementById(id);
+const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const sum=(q,k)=>q.reduce((n,r)=>n+(r[k]??0),0);
+function el(tag,text,css){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(css)node.className=css;return node}
+for(const key of ['channel','territory'])for(const value of [...new Set(rows.map(r=>r[key]))].sort())get(key).add(new Option(value,value));
+function render(){
+ const q=rows.filter(r=>(!get('channel').value||r.channel===get('channel').value)&&(!get('territory').value||r.territory===get('territory').value));
+ get('sales').textContent=money.format(sum(q,'sales'));get('commission').textContent=q.some(r=>r.commission!==null)?money.format(sum(q,'commission')):'Not calculated';get('held').textContent=money.format(sum(q.filter(r=>r.commission===null),'sales'));get('count').textContent=q.length;
+ const ms=[...new Set(q.map(r=>r.monthOrder))].sort((a,b)=>a-b).map(k=>{const v=q.filter(r=>r.monthOrder===k);return [v[0].month,sum(v,'sales')]});
+ const max=Math.max(1,...ms.map(([,n])=>Math.abs(n)));get('trend').replaceChildren();
+ if(!ms.length)get('trend').append(el('p','No transactions match these filters.','empty'));
+ for(const [m,n] of ms){const row=el('div',undefined,'trend'),track=el('div',undefined,'track'),bar=el('div',undefined,'bar');track.setAttribute('aria-hidden','true');bar.style.width=100*Math.abs(n)/max+'%';track.append(bar);row.append(el('span',m),track,el('span',money.format(n),'number'));get('trend').append(row)}
+ get('lines').replaceChildren();
+ for(const r of q){const tr=el('tr');[r.record,r.month,r.channel,r.territory,money.format(r.sales),r.rate===null?'—':r.rate+'%',r.commission===null?'—':money.format(r.commission),r.status].forEach((v,i)=>tr.append(el('td',v,i>=4&&i<=6?'number':undefined)));get('lines').append(tr)}
+}
+document.querySelector('form').addEventListener('change',render);
+document.querySelector('form').addEventListener('reset',()=>queueMicrotask(render));render();
+</script></body></html>
