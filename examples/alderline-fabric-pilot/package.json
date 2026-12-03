@@ -1,0 +1,1 @@
+{"name":"alderline-commission-review","private":true,"version":"0.1.0","scripts":{"build":"node scripts/build.cjs","test":"node --test scripts/verify.test.cjs"}}
