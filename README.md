@@ -1,3 +1,15 @@
+# DataMind Power BI Portfolio
+
+All examples use fictional data. They demonstrate how reports are built and checked; they are not client results.
+
+1. **[Contract Labor & Level of Effort](examples/program-delivery/)** — Native Power BI report. Trace authorized hours, direct labor cost and eligible billing to individual records. Start here for program-controls or government-contracting work.
+2. **[Cedarline Security Learning](examples/cedarline-security-learning/)** — Open the browser demos for enterprise trends and individual training progress. The public demo is not a live access-control test.
+3. **[Alderline Commission Review](examples/alderline-fabric-pilot/)** — Inspect commission allocation, territory mapping and invoices that need review in a browser demo. The public example does not establish hosted Fabric deployment.
+
+For the original property analytics model, continue below. For client work, see [DataMind’s Power BI Reliability Diagnostic](https://datamindbi.com/audit).
+
+---
+
 # Northwind Property Group — Power BI Property Analytics
 
 A Power BI **semantic model as code** (PBIP/TMDL) + a documented DAX measure
