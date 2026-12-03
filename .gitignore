@@ -25,3 +25,7 @@ desktop.ini
 
 # ---- Rendered exports (optional; keep screenshots/ tracked) ----
 *.pbix
+
+# Local development tool configuration
+/CLAUDE.md
+/.claude/
