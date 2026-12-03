@@ -1,0 +1,4 @@
+/dist/
+/node_modules/
+/rayfin/.env*
+/rayfin/.deployments.json
